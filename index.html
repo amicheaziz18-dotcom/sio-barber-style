@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIO &amp; STYLE — بطاقة الحريف</title>
+  <meta name="theme-color" content="#facc15" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #09090b;
+      color: #f4f4f5;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: #141418;
+      border: 1px solid rgba(250, 204, 21, 0.22);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-card {
+      text-align: center;
+    }
+
+    .logo-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: #facc15;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .brand-icons {
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #facc15;
+    }
+
+    .brand-sub {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #d4d4d8;
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f4f4f5;
+    }
+
+    .badge {
+      background: rgba(250, 204, 21, 0.14);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .muted {
+      color: #a1a1aa;
+      font-size: 13px;
+    }
+
+    .banner-free {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin: 12px 0;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .stamp {
+      padding: 10px 6px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: #0d0d10;
+      border: 1px dashed #3f3f46;
+      color: #71717a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .stamp.done {
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid #facc15;
+      color: #facc15;
+    }
+
+    .stamp.free-slot {
+      border: 1px dashed rgba(74, 222, 128, 0.5);
+      color: #4ade80;
+    }
+
+    .stamp.free-ready {
+      background: #facc15;
+      border: 1px solid #facc15;
+      color: #09090b;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #d4d4d8;
+      padding: 12px 0;
+      border-top: 1px solid #27272f;
+    }
+
+    .link-box {
+      background: #0d0d10;
+      border: 1px solid #27272f;
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .link-text {
+      font-size: 11px;
+      color: #eab308;
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    button, .btn {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      background: #1a1a20;
+      color: #f4f4f5;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+
+    button:hover:not(:disabled), .btn:hover {
+      background: #24242c;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: #facc15;
+      color: #09090b;
+      border-color: #facc15;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: #eab308;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-ok {
+      background: #22c55e;
+      color: #07130b;
+      border-color: #22c55e;
+    }
+
+    .qr-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #27272f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 184px;
+      min-height: 184px;
+    }
+
+    .qr-note {
+      font-size: 12px;
+      color: #a1a1aa;
+      text-align: center;
+    }
+
+    .scanner-box {
+      background: #0d0d10;
+      border: 1px solid #27272f;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .scanner-video-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000000;
+      margin-top: 10px;
+    }
+
+    .scanner-video-wrap video {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #2e2e36;
+      background: #0d0d10;
+      color: #ffffff;
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #facc15;
+    }
+
+    label.check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #e4e4e7;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    label.check-row input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 8px 4px;
+      font-size: 11px;
+      background: #0d0d10;
+      color: #a1a1aa;
+      border-color: #27272f;
+    }
+
+    .tab-btn.active {
+      background: rgba(250, 204, 21, 0.16);
+      color: #facc15;
+      border-color: rgba(250, 204, 21, 0.4);
+    }
+
+    .client-item {
+      background: #0d0d10;
+      border: 1px solid #27272f;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .client-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: #0d0d10;
+      border: 1px solid #27272f;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: #facc15;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #18181d;
+      color: #facc15;
+      border: 1px solid #facc15;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      max-width: 92vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header id="mainHeader" class="card header-card">
+      <button id="logoBtn" class="logo-btn" type="button" aria-label="SIO & STYLE">
+        <span class="brand-icons">👑✂️</span>
+        <span class="brand-title">SIO &amp; STYLE</span>
+      </button>
+      <p class="brand-sub">حجامة رجالية — 7 حجامات والثامنة بلاش</p>
+    </header>
+
+    <section id="registerSection" class="card">
+      <div class="section-top">
+        <span class="section-title">سجّل بطاقة الحريف متاعك</span>
+        <span class="badge">7 مدفوعة = 8 مجانية</span>
+      </div>
+      <p class="muted" style="margin-bottom: 12px;">
+        عمّر اسمك ورقم تليفونك باش تتحصل على رابط بطاقتك الدائم ورمز الـ QR متاعك.
+      </p>
+      <input id="regName" type="text" placeholder="الاسم واللقب (مثال: عزيز عميش)" />
+      <input id="regPhone" type="tel" placeholder="رقم التليفون (مثال: 50810090)" />
+      <label class="check-row">
+        <input id="regCountToday" type="checkbox" checked />
+        <span>احسب حجامة اليوم كأول ختمة (1)</span>
+      </label>
+      <button id="submitRegBtn" class="btn-gold btn-full" type="button" onclick="handleRegisterClick()">إنشاء بطاقتي</button>
+    </section>
+
+    <section id="clientCardSection" class="card hidden">
+      <div class="section-top">
+        <span id="clientNameDisplay" class="section-title">بطاقة الحريف</span>
+        <span class="badge">7 مدفوعة = 8 مجانية</span>
+      </div>
+      <p id="clientPhoneDisplay" class="muted"></p>
+
+      <div id="freeCutBanner" class="banner-free hidden">
+        مبروك! كملت 7 حجامات — الحجامة الثامنة متاعك مجانية توة 🎉
+      </div>
+
+      <div id="stampsGrid" class="stamps-grid"></div>
+
+      <div class="meta-row">
+        <span id="lastVisitText">آخر زيارة: —</span>
+        <span id="progressText">التقدم: 0 / 7</span>
+      </div>
+
+      <div class="btn-row">
+        <button id="requestStampBtn" class="btn-gold btn-full" type="button">صيّي حجامة — اطلب نقطتك (+1)</button>
+      </div>
+      <p id="requestStatusText" class="muted" style="margin-top: 8px; text-align: center;"></p>
+
+      <div class="link-box">
+        <span class="muted">رابط بطاقتك الدائم (يبقى نفسه ديما):</span>
+        <div id="clientPermanentLink" class="link-text"></div>
+        <div class="btn-row-2" style="margin-top: 0;">
+          <button id="copyClientLinkBtn" type="button">نسخ الرابط</button>
+          <a id="waClientLinkBtn" class="btn" target="_blank" rel="noopener" href="#">إرسال واتساب</a>
+        </div>
+      </div>
+
+      <div class="qr-box">
+        <div class="qr-frame">
+          <canvas id="qrCanvas" width="160" height="160"></canvas>
+          <img id="qrImgFallback" alt="QR Code" style="display:none; width:160px; height:160px;" />
+        </div>
+        <button id="downloadQrBtn" class="btn-full" type="button">تحميل QR (PNG)</button>
+        <span class="qr-note">امسح رمز QR ولا افتح الرابط الدائم في أي وقت ومن أي هاتف</span>
+      </div>
+    </section>
+
+    <section id="pinSection" class="card hidden">
+      <div class="section-top">
+        <span class="section-title">دخول صفحة الحجّام</span>
+        <button id="cancelPinBtn" type="button">إلغاء</button>
+      </div>
+      <p class="muted" style="margin-bottom: 10px;">أدخل الرمز السري لفتح صفحة الحجّام وحدها:</p>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل الرمز السري" />
+      <button id="submitPinBtn" class="btn-gold btn-full" type="button">تأكيد الدخول</button>
+    </section>
+
+    <section id="adminSection" class="card hidden">
+      <div class="section-top">
+        <span class="section-title">✂️ فضاء الحجّام — SIO &amp; STYLE</span>
+        <button id="lockAdminBtn" class="btn-danger" type="button">خروج</button>
+      </div>
+
+      <div class="link-box" style="margin-top: 0; margin-bottom: 12px;">
+        <span class="muted">رابط صفحة الحجّام المباشرة (تفتح وحدها ديما):</span>
+        <div id="barberPermanentLink" class="link-text"></div>
+        <button id="copyBarberLinkBtn" class="btn-gold btn-full" type="button">نسخ رابط صفحة الحجّام</button>
+      </div>
+
+      <div class="scanner-box">
+        <div class="section-top" style="margin-bottom: 6px;">
+          <span class="section-title" style="font-size: 15px;">📷 ماسح QR الحريف</span>
+          <button id="toggleScannerBtn" class="btn-gold" type="button">فتح الكاميرا</button>
+        </div>
+        <p class="muted">وجّه الكاميرا نحو QR الحريف لإضافة (+1) ختمة مباشرة.</p>
+        <div id="scannerWrap" class="scanner-video-wrap hidden">
+          <video id="qrVideo" playsinline muted></video>
+          <canvas id="qrScanCanvas" class="hidden"></canvas>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="requests" type="button">الطلبات <span id="reqCountBadge">(0)</span></button>
+        <button class="tab-btn" data-tab="clients" type="button">الحرفاء</button>
+        <button class="tab-btn" data-tab="new" type="button">جديد</button>
+        <button class="tab-btn" data-tab="reminders" type="button">تذكير 21ي</button>
+        <button class="tab-btn" data-tab="stats" type="button">إحصائيات</button>
+      </div>
+
+      <div id="tab-requests">
+        <p class="muted" style="margin-bottom: 10px;">
+          طلبات النقاط (+1) اللي بعثوها الحرفاء:
+        </p>
+        <div id="requestsList"></div>
+      </div>
+
+      <div id="tab-clients" class="hidden">
+        <input id="searchInput" type="search" placeholder="لوج بالاسم ولا برقم التليفون..." />
+        <button id="seedSampleBtn" class="btn-full" style="margin-bottom: 10px;" type="button">+ إضافة حريف تجريبي للتجربة</button>
+        <div id="clientsList"></div>
+      </div>
+
+      <div id="tab-new" class="hidden">
+        <input id="newName" type="text" placeholder="اسم الحريف (مثال: عزيز عميش)" />
+        <input id="newPhone" type="tel" placeholder="رقم التليفون (مثال: 50810090)" />
+        <label class="check-row">
+          <input id="countTodayCut" type="checkbox" checked />
+          <span>احسب حجامة اليوم كأول ختمة (1)</span>
+        </label>
+        <button id="createClientBtn" class="btn-gold btn-full" type="button">إضافة الحريف</button>
+      </div>
+
+      <div id="tab-reminders" class="hidden">
+        <p class="muted" style="margin-bottom: 10px;">
+          الحرفاء اللي فات عليهم 21 يوم ولا أكثر من آخر زيارة:
+        </p>
+        <div id="remindersList"></div>
+      </div>
+
+      <div id="tab-stats" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div id="statTotalClients" class="stat-num">0</div>
+            <div class="muted">جملة الحرفاء</div>
+          </div>
+          <div class="stat-box">
+            <div id="statMonthVisits" class="stat-num">0</div>
+            <div class="muted">حجامات هذا الشهر</div>
+          </div>
+          <div class="stat-box">
+            <div id="statAllVisits" class="stat-num">0</div>
+            <div class="muted">جملة الحجامات</div>
+          </div>
+          <div class="stat-box">
+            <div id="statFreeGiven" class="stat-num">0</div>
+            <div class="muted">حجامات مجانية</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      // Optional Cloudflare Worker URL (recommended): e.g. "https://sio-style-api.your-subdomain.workers.dev"
+      // Leave empty ("") to use direct JSONBin fallback.
+      const WORKER_BASE_URL = "";
+
+      const JSONBIN_BIN_ID = "6b0b95ff75de94618d32f215";
+      const JSONBIN_API_KEY = "$2a$10$5RjIeyJFSA9FlLpHkBUHG.xwwICVEMjRIVEtsNGPkaEoRJcdEhz8a";
+
+      const ADMIN_PAGE_KEY = "sio_style_admin_page_v1";
+      const ADMIN_PIN = "62330301019";
+      const INACTIVE_DAYS = 21;
+
+      let clientsCache = [];
+      let requestsCache = [];
+      let currentClientObj = null;
+      let isSavingStore = false;
+      let adminSessionToken = "";
+
+      let scannerStream = null;
+      let scannerRafId = null;
+      let scannerBusy = false;
+
+      const mainHeader = document.getElementById("mainHeader");
+      const registerSection = document.getElementById("registerSection");
+      const clientCardSection = document.getElementById("clientCardSection");
+      const pinSection = document.getElementById("pinSection");
+      const adminSection = document.getElementById("adminSection");
+      const toastEl = document.getElementById("toast");
+
+      let logoTapCount = 0;
+      let logoTapTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove("hidden");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          toastEl.classList.add("hidden");
+        }, 2800);
+      }
+
+      function normalizeClient(row) {
+        if (!row) return null;
+        return {
+          id: row.id,
+          name: row.name || "",
+          phone: row.phone || "",
+          stamps: Number(row.stamps || 0),
+          totalVisits: Number(row.totalVisits || 0),
+          freeGiven: Number(row.freeGiven || 0),
+          lastVisit: row.lastVisit || null,
+          visitsHistory: Array.isArray(row.visitsHistory) ? row.visitsHistory : [],
+          createdAt: row.createdAt || null
+        };
+      }
+
+      function normalizeRequest(row) {
+        if (!row) return null;
+        return {
+          id: row.id,
+          clientId: row.clientId,
+          clientName: row.clientName || "",
+          clientPhone: row.clientPhone || "",
+          currentStamps: Number(row.currentStamps || 0),
+          status: row.status || "pending",
+          createdAt: row.createdAt || null
+        };
+      }
+
+      function getCleanWorkerUrl() {
+        return (WORKER_BASE_URL || "").trim().replace(/\/+$/, "");
+      }
+
+      function buildAuthHeaders() {
+        const headers = { "Content-Type": "application/json" };
+        if (adminSessionToken) {
+          headers["Authorization"] = "Bearer " + adminSessionToken;
+        }
+        return headers;
+      }
+
+      async function loadStoreFromCloud(forceRefresh) {
+        if (!forceRefresh && clientsCache.length > 0 && requestsCache.length > 0) {
+          return {
+            clients: clientsCache.slice(),
+            requests: requestsCache.slice()
+          };
+        }
+
+        const workerUrl = getCleanWorkerUrl();
+        try {
+          let record = {};
+          if (workerUrl) {
+            const res = await fetch(workerUrl + "/api/store?t=" + Date.now(), {
+              method: "GET",
+              cache: "no-store",
+              headers: buildAuthHeaders()
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const data = await res.json();
+            record = (data && data.record) || data || {};
+          } else {
+            const res = await fetch("https://api.jsonbin.io/v3/b/" + encodeURIComponent(JSONBIN_BIN_ID) + "/latest?t=" + Date.now(), {
+              method: "GET",
+              cache: "no-store",
+              headers: {
+                "X-Master-Key": JSONBIN_API_KEY
+              }
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const json = await res.json();
+            record = (json && json.record) || {};
+          }
+
+          clientsCache = (Array.isArray(record.clients) ? record.clients : []).map(normalizeClient).filter(Boolean);
+          requestsCache = (Array.isArray(record.requests) ? record.requests : []).map(normalizeRequest).filter(Boolean);
+          return {
+            clients: clientsCache.slice(),
+            requests: requestsCache.slice()
+          };
+        } catch (err) {
+          console.error("loadStoreFromCloud:", err);
+          showToast("ما نجمناش نجيبو البيانات من السحابة");
+          return { clients: clientsCache.slice(), requests: requestsCache.slice() };
+        }
+      }
+
+      async function saveStoreToCloud(nextClients, nextRequests) {
+        if (isSavingStore) {
+          showToast("العملية جارية، استنى لحظة...");
+          return false;
+        }
+        isSavingStore = true;
+
+        const cList = nextClients !== undefined ? nextClients : clientsCache;
+        const rList = nextRequests !== undefined ? nextRequests : requestsCache;
+        const workerUrl = getCleanWorkerUrl();
+
+        try {
+          if (workerUrl) {
+            const res = await fetch(workerUrl + "/api/store", {
+              method: "PUT",
+              cache: "no-store",
+              headers: buildAuthHeaders(),
+              body: JSON.stringify({
+                clients: cList,
+                requests: rList
+              })
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+          } else {
+            const res = await fetch("https://api.jsonbin.io/v3/b/" + encodeURIComponent(JSONBIN_BIN_ID), {
+              method: "PUT",
+              cache: "no-store",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Master-Key": JSONBIN_API_KEY
+              },
+              body: JSON.stringify({
+                clients: cList,
+                requests: rList
+              })
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+          }
+
+          clientsCache = cList.slice();
+          requestsCache = rList.slice();
+          return true;
+        } catch (err) {
+          console.error("saveStoreToCloud:", err);
+          showToast("ما نجمناش نسجلو التغييرات");
+          return false;
+        } finally {
+          isSavingStore = false;
+        }
+      }
+
+      async function withLatestStore(mutatorFn) {
+        const fresh = await loadStoreFromCloud(true);
+        const result = await mutatorFn({
+          clients: fresh.clients.slice(),
+          requests: fresh.requests.slice()
+        });
+        if (!result || !result.shouldSave) {
+          return result ? result.value : null;
+        }
+        const ok = await saveStoreToCloud(result.clients, result.requests);
+        return ok ? result.value : null;
+      }
+
+      async function fetchClientById(clientId, forceRefresh) {
+        if (!clientId) return null;
+        const store = await loadStoreFromCloud(Boolean(forceRefresh));
+        return store.clients.find(function (c) { return c.id === clientId; }) || null;
+      }
+
+      async function insertClientDb(client) {
+        return await withLatestStore(function (store) {
+          return {
+            shouldSave: true,
+            clients: [client].concat(store.clients),
+            requests: store.requests,
+            value: client
+          };
+        });
+      }
+
+      async function updateClientDb(client) {
+        return await withLatestStore(function (store) {
+          const nextClients = store.clients.map(function (c) {
+            return c.id === client.id ? client : c;
+          });
+          return {
+            shouldSave: true,
+            clients: nextClients,
+            requests: store.requests,
+            value: client
+          };
+        });
+      }
+
+      async function deleteClientDb(clientId) {
+        const ok = await withLatestStore(function (store) {
+          return {
+            shouldSave: true,
+            clients: store.clients.filter(function (c) { return c.id !== clientId; }),
+            requests: store.requests.filter(function (r) { return r.clientId !== clientId; }),
+            value: true
+          };
+        });
+        return Boolean(ok);
+      }
+
+      function formatDateAr(isoStr) {
+        if (!isoStr) return "—";
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return "—";
+        return d.toLocaleDateString("ar-TN", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        });
+      }
+
+      function formatTimeAr(isoStr) {
+        if (!isoStr) return "";
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return "";
+        return d.toLocaleTimeString("ar-TN", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      function getClientIdFromUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          return params.get("client");
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function extractClientIdFromScannedText(rawText) {
+        if (!rawText) return null;
+        const trimmed = String(rawText).trim();
+        if (/^c_[a-zA-Z0-9_]+$/.test(trimmed)) return trimmed;
+        try {
+          const parsed = new URL(trimmed);
+          const cid = parsed.searchParams.get("client");
+          if (cid) return cid.trim();
+        } catch (err) {}
+        const match = trimmed.match(/[?&]client=([^&#]+)/i);
+        return match ? decodeURIComponent(match[1]).trim() : null;
+      }
+
+      function isAdminPageActive() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get("admin") === "1" || params.get("barber") === "1") return true;
+        } catch (err) {}
+        try {
+          return window.sessionStorage.getItem(ADMIN_PAGE_KEY) === "1";
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function setAdminPageState(enabled) {
+        try {
+          if (enabled) {
+            window.sessionStorage.setItem(ADMIN_PAGE_KEY, "1");
+          } else {
+            window.sessionStorage.removeItem(ADMIN_PAGE_KEY);
+          }
+        } catch (err) {}
+        try {
+          if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+            const url = new URL(window.location.href);
+            if (enabled) {
+              url.searchParams.delete("client");
+              url.searchParams.set("admin", "1");
+            } else {
+              url.searchParams.delete("admin");
+              url.searchParams.delete("barber");
+            }
+            window.history.replaceState({}, "", url.toString());
+          }
+        } catch (err) {}
+      }
+
+      function buildBarberUrl() {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.delete("client");
+          url.searchParams.set("admin", "1");
+          return url.toString();
+        } catch (err) {
+          return "?admin=1";
+        }
+      }
+
+      function buildClientUrl(clientId) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.delete("admin");
+          url.searchParams.delete("barber");
+          url.searchParams.set("client", clientId);
+          return url.toString();
+        } catch (err) {
+          return "?client=" + encodeURIComponent(clientId);
+        }
+      }
+
+      function normalizePhone(phone) {
+        return (phone || "").replace(/[^\d]/g, "");
+      }
+
+      function toWhatsAppPhone(phone) {
+        const clean = normalizePhone(phone);
+        if (!clean) return "";
+        if (clean.startsWith("216")) return clean;
+        return "216" + clean;
+      }
+
+      function copyToClipboard(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(msg || "تم النسخ ✅");
+          }).catch(function () {
+            prompt("انسخ الرابط:", text);
+          });
+        } else {
+          prompt("انسخ الرابط:", text);
+        }
+      }
+
+      function stopQrScanner() {
+        if (scannerRafId) {
+          cancelAnimationFrame(scannerRafId);
+          scannerRafId = null;
+        }
+        if (scannerStream) {
+          scannerStream.getTracks().forEach(function (track) { track.stop(); });
+          scannerStream = null;
+        }
+        const wrap = document.getElementById("scannerWrap");
+        const btn = document.getElementById("toggleScannerBtn");
+        if (wrap) wrap.classList.add("hidden");
+        if (btn) btn.textContent = "فتح الكاميرا";
+        scannerBusy = false;
+      }
+
+      async function startQrScanner() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof window.jsQR !== "function") {
+          showToast("الكاميرا غير مدعومة في هذا المتصفح");
+          return;
+        }
+
+        const wrap = document.getElementById("scannerWrap");
+        const video = document.getElementById("qrVideo");
+        const scanCanvas = document.getElementById("qrScanCanvas");
+        const btn = document.getElementById("toggleScannerBtn");
+
+        try {
+          scannerStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } },
+            audio: false
+          });
+          video.srcObject = scannerStream;
+          await video.play();
+          wrap.classList.remove("hidden");
+          btn.textContent = "إيقاف";
+          scannerBusy = false;
+
+          const ctx = scanCanvas.getContext("2d");
+          function scanFrame() {
+            if (!scannerStream) return;
+            if (!scannerBusy && video.readyState === video.HAVE_ENOUGH_DATA) {
+              scanCanvas.width = video.videoWidth;
+              scanCanvas.height = video.videoHeight;
+              ctx.drawImage(video, 0, 0, scanCanvas.width, scanCanvas.height);
+              const imgData = ctx.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
+              const code = window.jsQR(imgData.data, imgData.width, imgData.height, {
+                inversionAttempts: "dontInvert"
+              });
+              if (code && code.data) {
+                const clientId = extractClientIdFromScannedText(code.data);
+                if (clientId) {
+                  scannerBusy = true;
+                  stopQrScanner();
+                  const updated = await addStampToClient(clientId);
+                  if (updated) {
+                    showToast("تمت إضافة (+1) لـ " + updated.name + " (" + updated.stamps + "/7) ✅");
+                    renderAdminLists();
+                  } else {
+                    showToast("الحريف غير موجود في قاعدة البيانات");
+                  }
+                  return;
+                }
+              }
+            }
+            scannerRafId = requestAnimationFrame(scanFrame);
+          }
+
+          scannerRafId = requestAnimationFrame(scanFrame);
+        } catch (err) {
+          console.error("startQrScanner:", err);
+          stopQrScanner();
+          showToast("تعذّر فتح الكاميرا — تأكد من الصلاحية");
+        }
+      }
+
+      async function openStandaloneAdminPage(skipFetch) {
+        document.title = "SIO & STYLE — فضاء الحجّام";
+        if (mainHeader) mainHeader.classList.add("hidden");
+        if (registerSection) registerSection.classList.add("hidden");
+        if (clientCardSection) clientCardSection.classList.add("hidden");
+        if (pinSection) pinSection.classList.add("hidden");
+        if (adminSection) adminSection.classList.remove("hidden");
+        setAdminPageState(true);
+        const barberLinkEl = document.getElementById("barberPermanentLink");
+        if (barberLinkEl) barberLinkEl.textContent = buildBarberUrl();
+        if (!skipFetch) {
+          await loadStoreFromCloud(true);
+        }
+        renderAdminLists();
+      }
+
+      async function closeStandaloneAdminPage() {
+        stopQrScanner();
+        adminSessionToken = "";
+        document.title = "SIO & STYLE — بطاقة الحريف";
+        if (adminSection) adminSection.classList.add("hidden");
+        if (mainHeader) mainHeader.classList.remove("hidden");
+        setAdminPageState(false);
+        await renderClientView(getClientIdFromUrl(), false);
+      }
+
+      async function addClient(name, phone, countToday) {
+        const cleanName = (name || "").trim();
+        const cleanPhone = normalizePhone(phone);
+        if (!cleanName || !cleanPhone) {
+          showToast("دخّل الاسم ورقم التليفون!");
+          return null;
+        }
+
+        const nowIso = new Date().toISOString();
+        const initialStamps = countToday ? 1 : 0;
+
+        const newClient = {
+          id: "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
+          name: cleanName,
+          phone: cleanPhone,
+          stamps: initialStamps,
+          totalVisits: initialStamps,
+          freeGiven: 0,
+          lastVisit: countToday ? nowIso : null,
+          visitsHistory: countToday ? [nowIso] : [],
+          createdAt: nowIso
+        };
+
+        return await insertClientDb(newClient);
+      }
+
+      function renderQr(text) {
+        const canvas = document.getElementById("qrCanvas");
+        const img = document.getElementById("qrImgFallback");
+        if (!canvas) return;
+
+        if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+          canvas.style.display = "block";
+          if (img) img.style.display = "none";
+          window.QRCode.toCanvas(canvas, text, {
+            width: 160,
+            margin: 1,
+            color: {
+              dark: "#09090b",
+              light: "#ffffff"
+            }
+          }, function (err) {
+            if (err) {
+              canvas.style.display = "none";
+              if (img) {
+                img.style.display = "block";
+                img.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(text);
+              }
+            }
+          });
+        } else {
+          canvas.style.display = "none";
+          if (img) {
+            img.style.display = "block";
+            img.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(text);
+          }
+        }
+      }
+
+      function downloadCurrentQrPng() {
+        if (!currentClientObj) return;
+        const canvas = document.getElementById("qrCanvas");
+        const img = document.getElementById("qrImgFallback");
+        const fileName = "sio-style-qr-" + (currentClientObj.id || "client") + ".png";
+
+        if (canvas && canvas.style.display !== "none" && typeof canvas.toDataURL === "function") {
+          const link = document.createElement("a");
+          link.download = fileName;
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+          showToast("تم تحميل صورة QR ✅");
+          return;
+        }
+
+        if (img && img.src) {
+          const link = document.createElement("a");
+          link.download = fileName;
+          link.href = img.src;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.click();
+          showToast("جاري تحميل صورة QR ✅");
+        }
+      }
+
+      function renderClientObject(client) {
+        if (!client) {
+          currentClientObj = null;
+          registerSection.classList.remove("hidden");
+          clientCardSection.classList.add("hidden");
+          return;
+        }
+
+        currentClientObj = client;
+        registerSection.classList.add("hidden");
+        clientCardSection.classList.remove("hidden");
+
+        document.getElementById("clientNameDisplay").textContent = client.name;
+        document.getElementById("clientPhoneDisplay").textContent = "📞 " + client.phone;
+        document.getElementById("lastVisitText").textContent = "آخر زيارة: " + formatDateAr(client.lastVisit);
+        document.getElementById("progressText").textContent = "التقدم: " + client.stamps + " / 7";
+
+        const freeBanner = document.getElementById("freeCutBanner");
+        const isFreeReady = client.stamps >= 7;
+        freeBanner.classList.toggle("hidden", !isFreeReady);
+
+        const grid = document.getElementById("stampsGrid");
+        grid.innerHTML = "";
+
+        for (let i = 1; i <= 7; i++) {
+          const div = document.createElement("div");
+          div.className = "stamp" + (i <= client.stamps ? " done" : "");
+          div.innerHTML = "<span>" + (i <= client.stamps ? "✂️" : "○") + "</span><span>حجامة " + i + "</span>";
+          grid.appendChild(div);
+        }
+
+        const freeDiv = document.createElement("div");
+        freeDiv.className = "stamp " + (isFreeReady ? "free-ready" : "free-slot");
+        freeDiv.innerHTML = "<span>👑</span><span>8 بلاش</span>";
+        grid.appendChild(freeDiv);
+
+        const permanentUrl = buildClientUrl(client.id);
+        document.getElementById("clientPermanentLink").textContent = permanentUrl;
+
+        const waPhone = toWhatsAppPhone(client.phone);
+        const waMsg = "رابط بطاقتك الدائم في SIO & STYLE (" + client.stamps + "/7): " + permanentUrl;
+        document.getElementById("waClientLinkBtn").href = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(waMsg);
+
+        renderQr(permanentUrl);
+      }
+
+      async function renderClientView(clientId, forceRefresh) {
+        const client = clientId ? await fetchClientById(clientId, forceRefresh) : null;
+        renderClientObject(client || null);
+      }
+
+      window.handleRegisterClick = async function () {
+        const nameVal = document.getElementById("regName").value;
+        const phoneVal = document.getElementById("regPhone").value;
+        const countToday = document.getElementById("regCountToday").checked;
+
+        const created = await addClient(nameVal, phoneVal, countToday);
+        if (!created) return;
+
+        try {
+          if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+            const nextUrl = buildClientUrl(created.id);
+            window.history.replaceState({}, "", nextUrl);
+          }
+        } catch (err) {}
+
+        showToast("مرحبا بيك! هذا رابط بطاقتك الدائم ✅");
+        renderClientObject(created);
+      };
+
+      document.getElementById("downloadQrBtn").addEventListener("click", downloadCurrentQrPng);
+
+      document.getElementById("toggleScannerBtn").addEventListener("click", function () {
+        if (scannerStream) {
+          stopQrScanner();
+        } else {
+          startQrScanner();
+        }
+      });
+
+      document.getElementById("copyBarberLinkBtn").addEventListener("click", function () {
+        copyToClipboard(buildBarberUrl(), "تم نسخ رابط صفحة الحجّام ✅");
+      });
+
+      document.getElementById("copyClientLinkBtn").addEventListener("click", function () {
+        if (!currentClientObj) return;
+        copyToClipboard(buildClientUrl(currentClientObj.id), "تم نسخ رابط البطاقة الدائم ✅");
+      });
+
+      document.getElementById("requestStampBtn").addEventListener("click", async function () {
+        if (!currentClientObj) return;
+        const targetId = currentClientObj.id;
+
+        const result = await withLatestStore(function (store) {
+          const c = store.clients.find(function (item) { return item.id === targetId; }) || currentClientObj;
+          const alreadyPending = store.requests.some(function (r) {
+            return r.clientId === c.id && r.status === "pending";
+          });
+
+          if (alreadyPending) {
+            return {
+              shouldSave: false,
+              clients: store.clients,
+              requests: store.requests,
+              value: { status: "pending" }
+            };
+          }
+
+          const nowIso = new Date().toISOString();
+          const reqObj = {
+            id: "req_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
+            clientId: c.id,
+            clientName: c.name,
+            clientPhone: c.phone,
+            currentStamps: c.stamps,
+            status: "pending",
+            createdAt: nowIso
+          };
+
+          return {
+            shouldSave: true,
+            clients: store.clients,
+            requests: [reqObj].concat(store.requests),
+            value: { status: "created", req: reqObj }
+          };
+        });
+
+        if (!result) return;
+
+        if (result.status === "pending") {
+          document.getElementById("requestStatusText").textContent =
+            "طلبك (+1) راهو موجود في صفحة الحجّام ويستنى في التأكيد.";
+          showToast("طلبك راهو مسجّل في صفحة الحجّام ✅");
+          return;
+        }
+
+        document.getElementById("requestStatusText").textContent =
+          "تم إرسال طلب النقطة (+1) لصفحة الحجّام! كي يدخل الحجّام يقبلهولك.";
+        showToast("وصل طلب النقطة (+1) لصفحة الحجّام ✅");
+        updateRequestBadge();
+      });
+
+      function updateRequestBadge() {
+        const pendingCount = requestsCache.filter(function (r) {
+          return r.status === "pending";
+        }).length;
+        const badgeEl = document.getElementById("reqCountBadge");
+        if (badgeEl) {
+          badgeEl.textContent = "(" + pendingCount + ")";
+        }
+      }
+
+      async function addStampToClient(clientId) {
+        const saved = await withLatestStore(function (store) {
+          const c = store.clients.find(function (item) { return item.id === clientId; });
+          if (!c) {
+            return { shouldSave: false, clients: store.clients, requests: store.requests, value: null };
+          }
+
+          const nowIso = new Date().toISOString();
+          const updated = Object.assign({}, c);
+          if (updated.stamps < 7) {
+            updated.stamps += 1;
+          }
+          updated.totalVisits = (updated.totalVisits || 0) + 1;
+          updated.lastVisit = nowIso;
+          updated.visitsHistory = (updated.visitsHistory || []).concat([nowIso]);
+
+          const nextClients = store.clients.map(function (item) {
+            return item.id === clientId ? updated : item;
+          });
+
+          return {
+            shouldSave: true,
+            clients: nextClients,
+            requests: store.requests,
+            value: updated
+          };
+        });
+
+        if (saved && currentClientObj && currentClientObj.id === clientId) {
+          renderClientObject(saved);
+        }
+        return saved;
+      }
+
+      async function acceptStampRequest(reqId) {
+        const result = await withLatestStore(function (store) {
+          const reqItem = store.requests.find(function (r) { return r.id === reqId; });
+          if (!reqItem) {
+            return { shouldSave: false, clients: store.clients, requests: store.requests, value: null };
+          }
+
+          const nowIso = new Date().toISOString();
+          let updatedClient = null;
+          const nextClients = store.clients.map(function (c) {
+            if (c.id !== reqItem.clientId) return c;
+            const nextStamps = c.stamps < 7 ? c.stamps + 1 : c.stamps;
+            updatedClient = Object.assign({}, c, {
+              stamps: nextStamps,
+              totalVisits: (c.totalVisits || 0) + 1,
+              lastVisit: nowIso,
+              visitsHistory: (c.visitsHistory || []).concat([nowIso])
+            });
+            return updatedClient;
+          });
+
+          const nextRequests = store.requests.filter(function (r) { return r.id !== reqId; });
+          return {
+            shouldSave: true,
+            clients: nextClients,
+            requests: nextRequests,
+            value: updatedClient || true
+          };
+        });
+
+        if (result && typeof result === "object" && currentClientObj && currentClientObj.id === result.id) {
+          renderClientObject(result);
+        }
+
+        if (result && typeof result === "object") {
+          showToast("تم قبول الطلب وإضافة (+1) لـ " + result.name + " (" + result.stamps + "/7) ✅");
+        } else {
+          showToast("تم قبول الطلب ✅");
+        }
+
+        renderAdminLists();
+      }
+
+      async function rejectStampRequest(reqId) {
+        await withLatestStore(function (store) {
+          return {
+            shouldSave: true,
+            clients: store.clients,
+            requests: store.requests.filter(function (r) { return r.id !== reqId; }),
+            value: true
+          };
+        });
+        showToast("تم رفض الطلب");
+        renderAdminLists();
+      }
+
+      async function redeemFreeCut(clientId) {
+        const saved = await withLatestStore(function (store) {
+          const c = store.clients.find(function (item) { return item.id === clientId; });
+          if (!c) {
+            return { shouldSave: false, clients: store.clients, requests: store.requests, value: null };
+          }
+
+          const nowIso = new Date().toISOString();
+          const updated = Object.assign({}, c, {
+            stamps: 0,
+            freeGiven: (c.freeGiven || 0) + 1,
+            lastVisit: nowIso,
+            visitsHistory: (c.visitsHistory || []).concat([nowIso])
+          });
+
+          const nextClients = store.clients.map(function (item) {
+            return item.id === clientId ? updated : item;
+          });
+
+          return {
+            shouldSave: true,
+            clients: nextClients,
+            requests: store.requests,
+            value: updated
+          };
+        });
+
+        if (saved) {
+          showToast("تم احتساب الحجامة الثامنة المجانية لـ " + saved.name + " 🎉");
+          renderAdminLists();
+          if (currentClientObj && currentClientObj.id === clientId) {
+            renderClientObject(saved);
+          }
+        }
+      }
+
+      async function deleteClient(clientId) {
+        const ok = await deleteClientDb(clientId);
+        if (ok) {
+          showToast("تم حذف الحريف");
+          renderAdminLists();
+        }
+      }
+
+      function renderAdminLists() {
+        updateRequestBadge();
+
+        const reqListEl = document.getElementById("requestsList");
+        reqListEl.innerHTML = "";
+        const pendingRequests = requestsCache.filter(function (r) {
+          return r.status === "pending";
+        });
+
+        if (!pendingRequests.length) {
+          reqListEl.innerHTML = '<div class="client-item"><p class="muted">ما فما حتى طلب نقطة (+1) في الانتظار حالياً.</p></div>';
+        } else {
+          pendingRequests.forEach(function (r) {
+            const box = document.createElement("div");
+            box.className = "client-item";
+
+            const top = document.createElement("div");
+            top.className = "client-top";
+            const strong = document.createElement("strong");
+            strong.textContent = r.clientName;
+            const badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = "طلب +1 (" + r.currentStamps + "/7)";
+            top.appendChild(strong);
+            top.appendChild(badge);
+
+            const meta = document.createElement("div");
+            meta.className = "muted";
+            meta.style.marginBottom = "8px";
+            meta.textContent = "📞 " + r.clientPhone + " • الوقت: " + formatTimeAr(r.createdAt);
+
+            const btns = document.createElement("div");
+            btns.className = "btn-row-2";
+
+            const acceptBtn = document.createElement("button");
+            acceptBtn.type = "button";
+            acceptBtn.className = "btn-ok";
+            acceptBtn.textContent = "نقبل (+1)";
+            acceptBtn.addEventListener("click", function () { acceptStampRequest(r.id); });
+
+            const rejectBtn = document.createElement("button");
+            rejectBtn.type = "button";
+            rejectBtn.className = "btn-danger";
+            rejectBtn.textContent = "رفض";
+            rejectBtn.addEventListener("click", function () { rejectStampRequest(r.id); });
+
+            btns.appendChild(acceptBtn);
+            btns.appendChild(rejectBtn);
+
+            box.appendChild(top);
+            box.appendChild(meta);
+            box.appendChild(btns);
+            reqListEl.appendChild(box);
+          });
+        }
+
+        const clients = clientsCache.slice();
+        const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+        const filtered = clients.filter(function (c) {
+          return c.name.toLowerCase().includes(q) || c.phone.includes(q);
+        });
+
+        const listEl = document.getElementById("clientsList");
+        listEl.innerHTML = "";
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="client-item"><p class="muted">ما فما حتى حريف مسجّل توّة. انزل على زر إضافة حريف تجريبي ولا زيد حريف من تبويب جديد.</p></div>';
+        } else {
+          filtered.forEach(function (c) {
+            const item = document.createElement("div");
+            item.className = "client-item";
+            const readyFree = c.stamps >= 7;
+            const permanentUrl = buildClientUrl(c.id);
+
+            const top = document.createElement("div");
+            top.className = "client-top";
+            const strong = document.createElement("strong");
+            strong.textContent = c.name;
+            const badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = c.stamps + " / 7";
+            top.appendChild(strong);
+            top.appendChild(badge);
+
+            const meta = document.createElement("div");
+            meta.className = "muted";
+            meta.style.marginBottom = "8px";
+            meta.textContent = "📞 " + c.phone + " • آخر زيارة: " + formatDateAr(c.lastVisit);
+
+            const btns = document.createElement("div");
+            btns.className = "btn-row-3";
+
+            const stampBtn = document.createElement("button");
+            stampBtn.type = "button";
+            stampBtn.className = "btn-gold";
+            stampBtn.textContent = "+1 ختمة";
+            stampBtn.addEventListener("click", async function () {
+              const updated = await addStampToClient(c.id);
+              if (updated) {
+                showToast("تمت إضافة ختمة (+1) لـ " + updated.name + " (" + updated.stamps + "/7)");
+              }
+              renderAdminLists();
+            });
+
+            const freeBtn = document.createElement("button");
+            freeBtn.type = "button";
+            if (readyFree) freeBtn.className = "btn-ok";
+            freeBtn.textContent = "8 مجانية";
+            freeBtn.addEventListener("click", function () { redeemFreeCut(c.id); });
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn-danger";
+            delBtn.textContent = "حذف";
+            delBtn.addEventListener("click", function () { deleteClient(c.id); });
+
+            btns.appendChild(stampBtn);
+            btns.appendChild(freeBtn);
+            btns.appendChild(delBtn);
+
+            const waPhone = toWhatsAppPhone(c.phone);
+            const waMsg = "رابط بطاقتك الدائم في SIO & STYLE (" + c.stamps + "/7): " + permanentUrl;
+            const waLink = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(waMsg);
+
+            const shareRow = document.createElement("div");
+            shareRow.className = "btn-row-2";
+
+            const copyBtn = document.createElement("button");
+            copyBtn.type = "button";
+            copyBtn.textContent = "نسخ الرابط الدائم";
+            copyBtn.addEventListener("click", function () {
+              copyToClipboard(permanentUrl, "تم نسخ الرابط الدائم ✅");
+            });
+
+            const waBtn = document.createElement("a");
+            waBtn.className = "btn";
+            waBtn.target = "_blank";
+            waBtn.rel = "noopener";
+            waBtn.href = waLink;
+            waBtn.textContent = "إرسال واتساب";
+
+            shareRow.appendChild(copyBtn);
+            shareRow.appendChild(waBtn);
+
+            item.appendChild(top);
+            item.appendChild(meta);
+            item.appendChild(btns);
+            item.appendChild(shareRow);
+            listEl.appendChild(item);
+          });
+        }
+
+        const remEl = document.getElementById("remindersList");
+        remEl.innerHTML = "";
+        const now = Date.now();
+        const twentyOneDaysMs = INACTIVE_DAYS * 24 * 60 * 60 * 1000;
+        const overdue = clients.filter(function (c) {
+          if (!c.lastVisit) return false;
+          return now - new Date(c.lastVisit).getTime() >= twentyOneDaysMs;
+        });
+
+        if (!overdue.length) {
+          remEl.innerHTML = '<div class="client-item"><p class="muted">حتى حريف ما فات عليه 21 يوم.</p></div>';
+        } else {
+          overdue.forEach(function (c) {
+            const days = Math.floor((now - new Date(c.lastVisit).getTime()) / (24 * 60 * 60 * 1000));
+            const waPhone = toWhatsAppPhone(c.phone);
+            const waMsg =
+              "أهلاً " + c.name + "، توحشناك في SIO & STYLE! فات " + days + " يوم على آخر زيارة متاعك (" + c.stamps + "/7). مرحبا بيك في أي وقت ✂️👑";
+            const waLink = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(waMsg);
+
+            const div = document.createElement("div");
+            div.className = "client-item";
+            div.innerHTML =
+              '<div class="client-top">' +
+                '<strong>' + c.name + '</strong>' +
+                '<span class="badge">' + days + ' يوم</span>' +
+              '</div>' +
+              '<div class="muted" style="margin-bottom: 8px;">📞 ' + c.phone + ' • التقدم: ' + c.stamps + '/7</div>' +
+              '<a class="btn btn-gold" style="width:100%" target="_blank" rel="noopener" href="' + waLink + '">تذكير عبر واتساب</a>';
+            remEl.appendChild(div);
+          });
+        }
+
+        const nowDate = new Date();
+        const curMonth = nowDate.getMonth();
+        const curYear = nowDate.getFullYear();
+
+        let monthVisits = 0;
+        let allVisits = 0;
+        let freeGiven = 0;
+
+        clients.forEach(function (c) {
+          allVisits += c.totalVisits || 0;
+          freeGiven += c.freeGiven || 0;
+          (c.visitsHistory || []).forEach(function (dt) {
+            const d = new Date(dt);
+            if (d.getMonth() === curMonth && d.getFullYear() === curYear) {
+              monthVisits += 1;
+            }
+          });
+        });
+
+        document.getElementById("statTotalClients").textContent = clients.length;
+        document.getElementById("statMonthVisits").textContent = monthVisits;
+        document.getElementById("statAllVisits").textContent = allVisits;
+        document.getElementById("statFreeGiven").textContent = freeGiven;
+      }
+
+      document.getElementById("seedSampleBtn").addEventListener("click", async function () {
+        const sample = await addClient("عزيز عميش", "50810090", true);
+        if (sample) {
+          showToast("تمت إضافة حريف تجريبي ✅");
+          renderAdminLists();
+        }
+      });
+
+      document.getElementById("logoBtn").addEventListener("click", function () {
+        logoTapCount += 1;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(function () { logoTapCount = 0; }, 1400);
+
+        if (logoTapCount >= 5) {
+          logoTapCount = 0;
+          pinSection.classList.remove("hidden");
+          document.getElementById("pinInput").focus();
+        }
+      });
+
+      document.getElementById("cancelPinBtn").addEventListener("click", function () {
+        pinSection.classList.add("hidden");
+        document.getElementById("pinInput").value = "";
+      });
+
+      document.getElementById("submitPinBtn").addEventListener("click", async function () {
+        const pin = document.getElementById("pinInput").value.trim();
+        const workerUrl = getCleanWorkerUrl();
+
+        if (workerUrl) {
+          try {
+            const res = await fetch(workerUrl + "/api/auth", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ pin: pin })
+            });
+            if (!res.ok) {
+              showToast("الرمز السري غالط!");
+              return;
+            }
+            const data = await res.json();
+            adminSessionToken = (data && data.token) || "";
+            document.getElementById("pinInput").value = "";
+            await openStandaloneAdminPage(false);
+            showToast("أهلاً بيك في فضاء الحجّام ✂️");
+            return;
+          } catch (err) {
+            console.error("worker auth:", err);
+            showToast("مشكلة في الاتصال بالخادم");
+            return;
+          }
+        }
+
+        if (pin === ADMIN_PIN) {
+          document.getElementById("pinInput").value = "";
+          await openStandaloneAdminPage(false);
+          showToast("أهلاً بيك في فضاء الحجّام ✂️");
+        } else {
+          showToast("الرمز السري غالط!");
+        }
+      });
+
+      document.getElementById("lockAdminBtn").addEventListener("click", async function () {
+        await closeStandaloneAdminPage();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          const tab = btn.dataset.tab;
+          ["requests", "clients", "new", "reminders", "stats"].forEach(function (t) {
+            document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+          });
+          renderAdminLists();
+        });
+      });
+
+      document.getElementById("createClientBtn").addEventListener("click", async function () {
+        const nameVal = document.getElementById("newName").value;
+        const phoneVal = document.getElementById("newPhone").value;
+        const countToday = document.getElementById("countTodayCut").checked;
+
+        const created = await addClient(nameVal, phoneVal, countToday);
+        if (!created) return;
+
+        document.getElementById("newName").value = "";
+        document.getElementById("newPhone").value = "";
+        showToast("تمت إضافة الحريف ✅");
+        renderAdminLists();
+        document.querySelector('.tab-btn[data-tab="clients"]').click();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", renderAdminLists);
+
+      window.addEventListener("beforeunload", stopQrScanner);
+
+      (async function initApp() {
+        await loadStoreFromCloud(true);
+        updateRequestBadge();
+        if (isAdminPageActive()) {
+          await openStandaloneAdminPage(true);
+        } else {
+          renderClientObject(
+            getClientIdFromUrl()
+              ? clientsCache.find(function (c) { return c.id === getClientIdFromUrl(); }) || null
+              : null
+          );
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
